@@ -3,6 +3,7 @@ const express = require('express');
 const { MongoClient, ObjectId } = require('mongodb');
 const bcrypt = require('bcryptjs');
 const cors = require('cors');
+const youtubeRoutes = require('./routes/youtube');
 
 const app = express();
 app.use(cors());
@@ -47,19 +48,29 @@ app.get('/api/status', async (req, res) => {
 
 app.post('/api/users', async (req, res) => {
   try {
-    const { username, password, email } = req.body;
+    const { username, password, email, firstName, lastName } = req.body;
     if (!username || !password)
       return res.status(400).json({ error: 'Username and password required' });
+    
     const name = String(username).trim().toLowerCase();
     const existing = await db.collection('users').findOne({ username: name });
     if (existing) return res.status(400).json({ error: 'Username already exists' });
+    
     const hashed = await bcrypt.hash(password, 10);
-    await db.collection('users').insertOne({
+    
+    // Create user object with firstName and lastName
+    const userData = {
       username: name,
       password: hashed,
       email: email ? String(email).trim().toLowerCase() : null,
       createdAt: new Date().toISOString(),
-    });
+    };
+    
+    // Add firstName and lastName if provided
+    if (firstName) userData.firstName = String(firstName).trim();
+    if (lastName) userData.lastName = String(lastName).trim();
+    
+    await db.collection('users').insertOne(userData);
     res.json({ ok: true });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -71,12 +82,23 @@ app.post('/api/users/login', async (req, res) => {
     const { username, password } = req.body;
     if (!username || !password)
       return res.status(400).json({ error: 'Username and password required' });
+    
     const name = username.trim().toLowerCase();
     const user = await db.collection('users').findOne({ username: name });
+    
     if (!user) return res.status(401).json({ error: 'User not found' });
+    
     const ok = await bcrypt.compare(password, user.password);
     if (!ok) return res.status(401).json({ error: 'Invalid password' });
-    res.json({ ok: true, username: name });
+    
+    // Return user data including firstName and lastName
+    res.json({ 
+      ok: true, 
+      username: name,
+      firstName: user.firstName || '',
+      lastName: user.lastName || '',
+      email: user.email || ''
+    });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -212,6 +234,7 @@ const PORT = process.env.PORT || 3001;
 
 connect()
   .then(() => {
+    app.use('/api/youtube', youtubeRoutes);
     app.listen(PORT, () => console.log(`Server on http://localhost:${PORT}`));
   })
   .catch((err) => {

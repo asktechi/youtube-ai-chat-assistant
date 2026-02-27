@@ -1,0 +1,58 @@
+.json-chip {
+    display: flex;
+    align-items: center;
+    background-color: #e3f2fd;
+    border: 1px solid #00356b;
+    border-radius: 30px;
+    padding: 0.5rem 1rem;
+    margin: 0.5rem 0;
+    gap: 0.75rem;
+    max-width: 100%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .chip-icon {
+    font-size: 1.2rem;
+  }
+  
+  .chip-info {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .chip-filename {
+    font-weight: 600;
+    color: #00356b;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .chip-details {
+    font-size: 0.8rem;
+    color: #666;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .chip-clear {
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0 0.25rem;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .chip-clear:hover {
+    background-color: rgba(0,0,0,0.1);
+    color: #c00;
+  }

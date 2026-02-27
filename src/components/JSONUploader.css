@@ -1,0 +1,52 @@
+.json-uploader {
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    padding: 2rem;
+    margin: 1rem 0;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: #f8f9fa;
+  }
+  
+  .json-uploader:hover {
+    border-color: #00356b;
+    background-color: #e9ecef;
+  }
+  
+  .json-uploader.drag-active {
+    border-color: #00356b;
+    background-color: #e3f2fd;
+    transform: scale(1.02);
+  }
+  
+  .uploader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .upload-icon {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .upload-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+  }
+  
+  .upload-subtitle {
+    color: #666;
+    margin: 0;
+    font-size: 0.9rem;
+  }
+  
+  .upload-hint {
+    color: #999;
+    margin: 0.5rem 0 0 0;
+    font-size: 0.8rem;
+  }

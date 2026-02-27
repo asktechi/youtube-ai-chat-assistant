@@ -1,0 +1,158 @@
+.youtube-download-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  
+  .youtube-download-container h1 {
+    color: #00356b;
+    margin-bottom: 0.5rem;
+  }
+  
+  .subtitle {
+    color: #666;
+    margin-bottom: 2rem;
+  }
+  
+  .input-group {
+    margin-bottom: 1.5rem;
+  }
+  
+  .input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #333;
+  }
+  
+  .input-group input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+  }
+  
+  .input-group input:focus {
+    outline: none;
+    border-color: #00356b;
+    box-shadow: 0 0 0 2px rgba(0, 53, 107, 0.1);
+  }
+  
+  .input-group small {
+    display: block;
+    margin-top: 0.25rem;
+    color: #666;
+    font-size: 0.85rem;
+  }
+  
+  .download-btn, .save-btn {
+    background-color: #00356b;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  
+  .download-btn:hover, .save-btn:hover {
+    background-color: #002244;
+  }
+  
+  .download-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+  
+  .progress-container {
+    margin: 2rem 0;
+    text-align: center;
+  }
+  
+  .progress-bar {
+    width: 100%;
+    height: 20px;
+    background-color: #f0f0f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background-color: #00356b;
+    transition: width 0.3s ease;
+  }
+  
+  .progress-text {
+    font-size: 0.9rem;
+    color: #666;
+  }
+  
+  .error-message {
+    margin: 1rem 0;
+    padding: 1rem;
+    background-color: #fee;
+    border: 1px solid #fcc;
+    border-radius: 4px;
+    color: #c00;
+  }
+  
+  .result-container {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+  }
+  
+  .result-container h3 {
+    color: #00356b;
+    margin-bottom: 1rem;
+  }
+  
+  .channel-info {
+    background-color: white;
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+  }
+  
+  .channel-info p {
+    margin: 0.5rem 0;
+  }
+  
+  .preview {
+    margin-bottom: 1.5rem;
+  }
+  
+  .preview h4 {
+    margin-bottom: 0.5rem;
+    color: #333;
+  }
+  
+  .preview table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  
+  .preview th {
+    background-color: #00356b;
+    color: white;
+    padding: 0.5rem;
+    text-align: left;
+  }
+  
+  .preview td {
+    padding: 0.5rem;
+    border-bottom: 1px solid #e9ecef;
+  }
+  
+  .preview tr:last-child td {
+    border-bottom: none;
+  }

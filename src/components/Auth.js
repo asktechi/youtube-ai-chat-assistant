@@ -9,6 +9,8 @@ export default function Auth({ onLogin }) {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -17,15 +19,19 @@ export default function Auth({ onLogin }) {
     try {
       const name = username.trim().toLowerCase();
       if (mode === 'create') {
-        await createUser(name, password, email.trim());
+        // Pass firstName and lastName to createUser
+        await createUser(name, password, email.trim(), firstName.trim(), lastName.trim());
         setError('');
         setMode('login');
         setPassword('');
         setEmail('');
+        setFirstName('');
+        setLastName('');
       } else {
         const user = await findUser(name, password);
         if (!user) throw new Error('User not found or invalid password');
-        onLogin(user.username);
+        // Pass the full user object including firstName and lastName
+        onLogin(user);
       }
     } catch (err) {
       try {
@@ -55,6 +61,29 @@ export default function Auth({ onLogin }) {
             required
             autoComplete="username"
           />
+          
+          {/* First Name and Last Name fields - only show in create mode */}
+          {mode === 'create' && (
+            <>
+              <input
+                type="text"
+                placeholder="First Name"
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
+                required
+                autoComplete="given-name"
+              />
+              <input
+                type="text"
+                placeholder="Last Name"
+                value={lastName}
+                onChange={(e) => setLastName(e.target.value)}
+                required
+                autoComplete="family-name"
+              />
+            </>
+          )}
+          
           {mode === 'create' && (
             <input
               type="email"
@@ -65,6 +94,7 @@ export default function Auth({ onLogin }) {
               autoComplete="email"
             />
           )}
+          
           <input
             type="password"
             placeholder="Password"
@@ -73,25 +103,37 @@ export default function Auth({ onLogin }) {
             required
             autoComplete={mode === 'create' ? 'new-password' : 'current-password'}
           />
+          
           {error && (
-        <p className="auth-error">
-          {error}
-          {error.includes('already exists') && ' Try logging in instead.'}
-        </p>
-      )}
+            <p className="auth-error">
+              {error}
+              {error.includes('already exists') && ' Try logging in instead.'}
+            </p>
+          )}
+          
           <button type="submit" disabled={loading}>
             {loading ? '...' : mode === 'login' ? 'Log in' : 'Create account'}
           </button>
         </form>
+        
         <button
           type="button"
           className="auth-switch"
           onClick={() => {
             setMode((m) => (m === 'login' ? 'create' : 'login'));
             setError('');
+            // Clear fields when switching modes
+            setFirstName('');
+            setLastName('');
+            setEmail('');
           }}
         >
           {mode === 'login' ? 'Create an account' : 'Already have an account? Log in'}
+          // In the login branch of handleSubmit
+const user = await findUser(name, password);
+if (!user) throw new Error('User not found or invalid password');
+// Pass the FULL user object, not just username
+onLogin(user);
         </button>
       </div>
     </div>

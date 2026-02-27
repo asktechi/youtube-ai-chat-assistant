@@ -192,3 +192,22 @@ export const chatWithCsvTools = async (history, newMessage, csvHeaders, executeF
 
   return { text: response.text(), charts, toolCalls };
 };
+// Tool definitions for image generation
+export const IMAGE_GENERATION_TOOL = {
+  name: 'generateImage',
+  description: 'Generate an image based on a text description. Can also use an anchor image as inspiration.',
+  parameters: {
+    type: 'object',
+    properties: {
+      prompt: {
+        type: 'string',
+        description: 'Detailed description of the image to generate'
+      },
+      useAnchorImage: {
+        type: 'boolean',
+        description: 'Whether to use the most recently uploaded image as inspiration'
+      }
+    },
+    required: ['prompt']
+  }
+};

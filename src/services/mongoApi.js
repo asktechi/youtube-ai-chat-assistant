@@ -12,10 +12,16 @@ const api = async (path, options = {}) => {
 
 // ── Users ────────────────────────────────────────────────────────────────────
 
-export const createUser = async (username, password, email = '') => {
+export const createUser = async (username, password, email = '', firstName = '', lastName = '') => {
   await api('/api/users', {
     method: 'POST',
-    body: JSON.stringify({ username, password, email }),
+    body: JSON.stringify({ 
+      username, 
+      password, 
+      email,
+      firstName,
+      lastName 
+    }),
   });
 };
 
@@ -24,7 +30,17 @@ export const findUser = async (username, password) => {
     method: 'POST',
     body: JSON.stringify({ username, password }),
   });
-  return data.ok ? { username: data.username } : null;
+  
+  if (data.ok) {
+    // Return full user object with firstName and lastName
+    return { 
+      username: data.username,
+      firstName: data.firstName || '',
+      lastName: data.lastName || '',
+      email: data.email || ''
+    };
+  }
+  return null;
 };
 
 // ── Sessions ─────────────────────────────────────────────────────────────────
